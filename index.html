@@ -8,7 +8,7 @@
 <meta name="page-kind" content="place">
 <meta name="site-kind" content="other">
 <title>MONOLITH DETAILING — детейлинг-студия в Москве</title>
-<meta name="description" content="Защита кузова плёнкой PPF, полировка, керамика и уход за салоном в Москве. Выберите пакет и рассчитайте стоимость для своего автомобиля.">
+<meta name="description" content="Оклейка PPF, полировка, керамика и уход за салоном в Москве. Прайс на отдельные работы и пакеты с фотопримерами и расчётом по классу автомобиля.">
 <meta property="og:title" content="MONOLITH DETAILING — Москва">
 <meta property="og:description" content="Полировка, керамика, оклейка защитной плёнкой и уход за интерьером автомобиля.">
 <meta property="og:type" content="website">
@@ -128,7 +128,65 @@ h1 span:first-child{animation-delay:.06s}h1 span+span{animation-delay:.14s}
 .plan .cost{margin-top:auto;display:flex;align-items:baseline;gap:10px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
 .cost strong{font-size:clamp(22px,1.8vw,32px);font-weight:500}
 .cost span{color:#a7a7ac;font-size:14px}
-.plan button{margin:14px 0 -6px;color:var(--gold);font-size:15px}
+.plan-actions{display:flex;align-items:center;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;margin:14px 0 -6px}
+.plan-actions button{color:var(--gold);font-size:15px}
+.plan-actions a{color:var(--light);font-size:14px}
+.services-title .link{color:var(--gold);font-size:15px}
+.services-title .link svg{width:18px;height:18px}
+.services-title .link:hover svg{transform:translateY(3px)}
+#prices{scroll-margin-top:calc(28px - var(--space))}
+.prices-title{align-items:flex-end;margin-bottom:32px}
+#price-class{min-width:0}
+#price-class legend{color:#a7a7ac;font-size:13px;margin:0 0 9px}
+.price-classes{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr}
+.price-classes label{position:relative;margin:0}
+.price-classes input{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.price-classes span{display:grid;place-items:center;min-height:44px;padding-inline:22px;border:1px solid #ffffff24;color:var(--light);transition:color .25s,background .25s,border-color .25s}
+.price-classes label+label{margin-left:-1px}
+.price-classes label:has(input:checked),.price-classes label:focus-within{z-index:1}
+.price-classes input:checked+span{color:var(--gold);border-color:var(--gold);background:#c8b28e0d}
+.price-classes input:hover+span{background:#c8b28e12}
+.price-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(36px,5.25vw,100px);align-items:start}
+.price-tabs{gap:12px;justify-content:space-between;margin:0}
+.price-tabs button{font-size:clamp(14px,1.1vw,18px);padding-bottom:8px;min-height:48px}
+.price-line{display:grid;align-items:center;grid-template-columns:1fr minmax(78px,16%) minmax(110px,22%) 24px;column-gap:12px;
+ text-align:left;padding:0 16px;width:100%;border-bottom:1px solid var(--line);border-radius:0}
+.price-line>:nth-child(2),.price-line>:nth-child(3){text-align:right}
+.columns{min-height:44px;color:#a6a6ab;font-size:13px}
+.job{position:relative;min-height:60px;padding-block:8px;font-size:16px;line-height:1.35;transition:background .22s;scroll-margin-block:14px}
+.job .job-name{font-weight:450}
+.job small{display:block;color:#a7a7ac;font-size:13px;font-weight:400;margin-top:3px}
+.job .job-time{font-size:14px;color:var(--light);white-space:nowrap}
+.job strong{font-size:17px;font-weight:500;white-space:nowrap}
+.job svg{justify-self:end;width:19px;height:19px;color:var(--muted);transition:transform .28s var(--ease)}
+.job:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);transform:scaleY(0);transition:transform .3s var(--ease)}
+.job.active{background:#c8b28e0e}
+.job.active:before{transform:none}
+.job.active .job-name,.job.active strong,.job.active svg{color:var(--gold)}
+@media(hover:hover) and (pointer:fine){
+ .job:not(.active):hover{background:#ffffff08}
+ .job:hover svg{color:var(--gold);transform:translateX(3px)}
+}
+#example{background:var(--surface);align-self:stretch;display:flex;flex-direction:column;min-width:0}
+.example-frame{position:relative;flex:1;min-height:215px;background:linear-gradient(130deg,#17171a 15%,#3c3b39 54%,#121216);overflow:hidden}
+.example-frame img{position:absolute;inset:0;filter:saturate(.76);transition:transform .65s var(--ease)}
+@media(hover:hover) and (pointer:fine){.example-frame:hover img{transform:scale(1.025)}}
+.example-copy{padding:clamp(24px,2.1vw,38px)}
+.example-copy .kicker{font-size:10px;letter-spacing:.18em;gap:12px}
+.example-copy .kicker:before{width:28px}
+.example-copy h3{margin:14px 0 12px;font-size:clamp(19px,1.55vw,27px);line-height:1.32}
+.scenario{font-size:15px;line-height:1.55;color:var(--light);min-height:4.65em}
+.breakdown{display:grid;gap:7px;margin:22px 0 0;color:var(--light);font-size:14px}
+.breakdown div,.example-book{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.breakdown dd{color:var(--text);font-variant-numeric:tabular-nums}
+.example-book{margin-top:18px;padding-top:20px;border-top:1px solid #ffffff21}
+.example-book span,.example-book strong{display:block}
+.example-book span{font-size:13px;color:#afafb3}
+.example-book strong{font-size:clamp(22px,1.8vw,32px);font-weight:500;line-height:1.35}
+.example-book .btn{min-height:52px;padding-inline:24px;gap:22px}
+.price-hint,#estimate-scope{font-size:14px;color:#a6a6ab}
+.price-hint{margin-top:14px}
+#estimate-scope{margin-top:7px;font-size:13px}
 .comparison{position:relative;isolation:isolate;height:clamp(470px,42vw,720px);--cut:36%;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .comparison:focus-visible{outline-offset:5px}
 .comparison img,.before,.after{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
@@ -261,7 +319,7 @@ form .btn{width:100%;min-height:54px}
  .plans,.process{grid-template-columns:1fr}
  .offers .frame{min-height:180px}.plan{padding:26px 22px}
  .plan h3{margin-bottom:18px}.plan ul{margin-bottom:26px;gap:7px}
- .plan .cost{padding-top:18px}.plan button{margin-top:8px}
+ .plan .cost{padding-top:18px}.plan-actions{margin-top:8px}
  .comparison{height:clamp(345px,96vw,450px)}
  .comparison{--framing:19% center}
  .tag{font-size:10px;top:14px;padding:8px 12px}
@@ -306,6 +364,71 @@ form .btn{width:100%;min-height:54px}
  .hero__lead{font-size:14px;margin-bottom:15px}
  .hero .btn{min-height:44px}
  .facts{padding-block:14px}
+}
+@media(max-width:1180px){
+ .price-grid{gap:30px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+ .price-line{grid-template-columns:1fr 70px 96px 18px;column-gap:10px;padding-inline:12px}
+ .job,.job strong{font-size:15px}.job small{font-size:12px}
+ .example-copy{padding:22px}.scenario{min-height:6.2em}
+ .example-book .btn{min-height:48px;gap:14px;padding-inline:16px;font-size:14px}
+ .price-classes span{padding-inline:16px}
+}
+@media(max-width:990px){
+ #prices{scroll-margin-top:calc(24px - var(--space))}
+ .prices-title{margin-bottom:28px}
+ .price-grid{display:block}
+ .price-tabs{justify-content:flex-start;gap:clamp(26px,5vw,60px)}
+ .price-tabs button{font-size:16px}
+ .price-line{grid-template-columns:1fr 16% 20% 28px}
+ .job{min-height:68px}
+ .job svg{transform:rotate(90deg)}
+ .job.active svg{transform:rotate(-90deg)}
+ .price-line small{font-size:13px}
+ #example{display:grid;grid-template-columns:40% 1fr;border-bottom:1px solid var(--line)}
+ .example-frame{min-height:220px}
+ .scenario{min-height:0;font-size:14px}
+ .price-classes span{font-size:13px;padding-inline:14px}
+ .price-hint{font-size:13px}
+}
+@media(max-width:760px){
+ .prices-title{align-items:flex-start;flex-direction:column;gap:18px}
+ #price-class{width:100%}
+ .price-classes span{padding-inline:6px}
+ .services-title{gap:4px}
+ .services-title .link{font-size:14px}
+ .price-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;border:0;margin:0}
+ .price-tabs button{border-bottom:1px solid var(--line);font-size:14px;min-height:46px;padding:0}
+ .price-line{grid-template-columns:1fr 48px 83px 14px;column-gap:7px;padding-inline:8px}
+ .columns{font-size:12px;min-height:44px}
+ .job{min-height:66px}
+ .job,.job strong{font-size:14px}
+ .job span.job-time,.job small{font-size:12px}
+ .job svg{width:16px;height:16px}
+ #example{display:block}
+ .example-frame{min-height:0;aspect-ratio:1.85}
+ .example-copy{padding:20px}
+ .example-copy h3{font-size:17px}
+ .example-copy .kicker{font-size:9px}
+ .breakdown{margin-top:18px;font-size:13px}
+ .example-book{margin-top:14px;padding-top:16px;gap:8px}
+ .example-book strong{font-size:20px}
+ .example-book .btn{gap:12px;padding-inline:15px}
+}
+@media(max-width:370px){
+ .price-line{grid-template-columns:1fr 45px 74px 12px;column-gap:5px;padding-inline:6px}
+ .job,.job strong{font-size:13px}
+ .job small,.job span.job-time{font-size:11.5px}
+ .price-tabs button{font-size:12.5px}
+ .example-copy{padding:16px}
+ .example-book .btn{padding-inline:12px;gap:8px;font-size:13px;flex-shrink:0}
+ .example-book strong{font-size:18px}
+ .price-classes span{font-size:12px;padding-inline:3px}
+}
+@media(max-width:350px){
+ .example-book{display:grid;grid-template-columns:1fr;gap:14px}
+ .example-book>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .example-book span{font-size:12px}
+ .example-book strong{white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -376,6 +499,7 @@ form .btn{width:100%;min-height:54px}
   <a href="#top" class="logo" aria-label="Monolith Detailing — на главную"><svg aria-hidden="true"><use href="#mark"/></svg><span>MONOLITH<small>DETAILING</small></span></a>
   <nav class="menu" id="menu" aria-label="Основное меню">
    <a class="link" href="#services">Услуги</a>
+   <a class="link" href="#prices">Цены</a>
    <a class="link" href="#compare">До / После</a>
    <a class="link" href="#works" hidden>Работы</a>
    <a class="link" href="#process">Процесс</a>
@@ -414,12 +538,57 @@ form .btn{width:100%;min-height:54px}
  </section>
  <section class="section" id="services" aria-labelledby="services-title">
   <div class="wrap" data-reveal>
-   <div class="section-head"><h2 id="services-title">Услуги и пакеты</h2></div>
+   <div class="section-head services-title">
+    <h2 id="services-title">Услуги и пакеты</h2>
+    <a class="link" href="#prices" id="list-link">Цены на отдельные работы <svg aria-hidden="true"><use href="#drop"/></svg></a>
+   </div>
    <div class="tabs" role="tablist" aria-label="Категории услуг"></div>
    <div class="offers" id="offers" role="tabpanel">
     <div class="frame"></div>
     <div class="plans"></div>
    </div>
+  </div>
+ </section>
+ <section class="section" id="prices" aria-labelledby="prices-title">
+  <div class="wrap" data-reveal>
+   <div class="section-head prices-title">
+    <h2 id="prices-title">Цены и примеры</h2>
+    <fieldset id="price-class">
+     <legend>Класс автомобиля</legend>
+     <div class="price-classes">
+      <label><input type="radio" name="price-car" value="0" checked><span>Купе</span></label>
+      <label><input type="radio" name="price-car" value="1"><span>Седан</span></label>
+      <label><input type="radio" name="price-car" value="2"><span>SUV</span></label>
+      <label><input type="radio" name="price-car" value="3"><span>Эксклюзив</span></label>
+     </div>
+    </fieldset>
+   </div>
+   <div class="price-grid">
+    <div class="price-directory">
+     <div class="tabs price-tabs" role="tablist" aria-label="Разделы прайса"></div>
+     <div id="price-panel" role="tabpanel">
+      <div class="price-line columns" aria-hidden="true"><span>Работа</span><span>Срок</span><span>Цена от</span></div>
+      <ul class="price-list" data-assumed></ul>
+     </div>
+    </div>
+    <article id="example" aria-labelledby="example-title">
+     <div class="example-frame"><img alt="" hidden></div>
+     <div class="example-copy">
+      <p class="kicker">Пример работы</p>
+      <h3 id="example-title"></h3>
+      <p class="scenario"></p>
+      <dl class="breakdown" data-assumed>
+       <div><dt>Работа мастера</dt><dd id="labor-price"></dd></div>
+       <div><dt>Материалы</dt><dd id="material-price"></dd></div>
+      </dl>
+      <div class="example-book">
+       <div aria-live="polite" aria-atomic="true" data-assumed><span id="example-term"></span><strong id="example-price"></strong></div>
+       <button class="btn" type="button" data-book>Записаться <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+     </div>
+    </article>
+   </div>
+   <p class="price-hint">Цены включают материалы. Точную стоимость и срок согласуем после осмотра. Фотографии иллюстрируют виды работ.</p>
   </div>
  </section>
  <section class="section" id="compare" aria-labelledby="compare-title">
@@ -487,7 +656,7 @@ form .btn{width:100%;min-height:54px}
      <label><input type="radio" name="car" value="3"><span>Эксклюзив</span></label>
     </div>
    </fieldset>
-   <div><label for="package">Услуга и пакет</label><select id="package" name="package"></select></div>
+   <div><label for="package">Услуга или пакет</label><select id="package" name="package" aria-describedby="estimate-scope"></select><p id="estimate-scope"></p></div>
    <div class="estimate" aria-live="polite" aria-atomic="true" data-assumed>
     <div><span>Ориентировочная цена</span><b id="price"></b></div>
     <div><span>Срок работы</span><b id="duration"></b></div>
@@ -581,18 +750,32 @@ if ('IntersectionObserver' in window && !reduced.matches) {
   $$('[data-reveal]').forEach(node => reveal.observe(node));
 }
 
-// Услуги, цены и работы лежат в data/content.json, их меняет страница /admin/.
+// Услуги, прайс и работы лежат в data/content.json, их меняет страница /admin/.
+// Цена пакета указана для купе, у отдельных работ цены и часы заданы по классам:
+// купе, седан, SUV, эксклюзив.
 let catalog = [];
+let packages = [];
 let tabs = [];
 const choice = $('#package');
 const form = $('form');
 const dialog = $('#booking');
 const money = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
-const rubles = n => money.format(n) + ' ₽';
+const rubles = n => money.format(n) + ' ₽';
 const plural = new Intl.PluralRules('ru');
-const term = n => n + ' ' + ({one:'день',few:'дня'}[plural.select(n)] || 'дней');
+const term = n => n.toLocaleString('ru-RU') + ' ' + (Number.isInteger(n) ? {one:'день',few:'дня'}[plural.select(n)] || 'дней' : 'дня');
+const hoursText = h => h >= 24 ? term(h/24) : h < 1 ? Math.round(h*60)+' мин' : h.toLocaleString('ru-RU')+' ч';
 const esc = text => String(text ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+function quote(item,car) {
+  const base = item.price ?? item.rates[0];
+  const packagePrice = base * [100,110,125,155][car] / 100;
+  const total = item.rates ? item.rates[car] : Math.round(packagePrice/500)*500;
+  const materials = Math.round((item.materials ?? 0) * total / base / 100)*100;
+  const duration = item.hours ? hoursText(item.hours[car]) : term(item.days+[0,0,1,2][car]);
+  return {total, duration, materials, labor:total-materials};
+}
 let current = 0;
+let priceCar = 0;
+const carNames = $$('.price-classes span').map(node => node.textContent);
 function showCategory(index) {
   current = index;
   tabs.forEach((tab,i) => {
@@ -601,41 +784,180 @@ function showCategory(index) {
   });
   $('#offers').setAttribute('aria-labelledby', tabs[index].id);
   $$('.offers img').forEach(img => img.hidden = Number(img.dataset.index) !== index);
-  $('.plans').innerHTML = catalog[index].plans.map((item,i) => `
+  $('.plans').innerHTML = packages[index].map((item,i) => `
     <article class="plan">
       <h3>${esc(item.name)}</h3>
       <ul>${item.items.map(text => '<li>' + esc(text) + '</li>').join('')}</ul>
-      <div class="cost" data-assumed><strong>от ${rubles(item.price)}</strong><span>${term(item.days)}</span></div>
-      <button class="link" data-book="${index}-${i}" aria-label="Выбрать пакет «${esc(item.name)}»">Выбрать пакет <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <div class="cost" data-assumed><strong></strong><span></span></div>
+      <div class="plan-actions">
+       <button class="link" data-book="${index}-${i}" aria-label="Выбрать пакет «${esc(item.name)}»">Выбрать пакет <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+       <a class="link" href="#prices" data-example="${i}" aria-label="Пример работ по пакету «${esc(item.name)}»">Пример</a>
+      </div>
     </article>`).join('');
+  updatePackageQuotes();
 }
-function renderServices(services) {
-  catalog = services.filter(service => service.plans.length);
-  if (!catalog.length) throw new Error('Нет услуг');
-  $('.tabs').innerHTML = catalog.map((service,i) =>
-    `<button role="tab" id="service-${i}" aria-controls="offers">${esc(service.name)}</button>`).join('');
-  $('.offers .frame').innerHTML = catalog.map((service,i) => service.photo
-    ? `<img src="${esc(service.photo)}" data-index="${i}" loading="lazy" alt="${esc(service.alt)}" hidden>` : '').join('');
-  tabs = $$('.tabs [role=tab]');
-  tabs.forEach((tab,i) => {
-    const group = document.createElement('optgroup');
-    group.label = catalog[i].name;
-    catalog[i].plans.forEach((item,j) => group.append(new Option(item.name, i+'-'+j)));
-    choice.append(group);
-    tab.onclick = () => {
-      if (current === i) return;
-      showCategory(i);
-      if (!reduced.matches) $('#offers').animate([{opacity:.42},{opacity:1}],{duration:240});
-    };
+function updatePackageQuotes() {
+  $$('.plan .cost').forEach((node,i) => {
+    const cost = quote(packages[current][i],priceCar);
+    node.querySelector('strong').textContent = 'от '+rubles(cost.total);
+    node.querySelector('span').textContent = carNames[priceCar]+' · '+cost.duration;
+  });
+}
+function bindTabs(buttons, select) {
+  buttons.forEach((tab,i) => {
+    tab.onclick = () => select(i);
     tab.onkeydown = event => {
-      const next = {ArrowRight:(i+1)%tabs.length, ArrowLeft:(i+tabs.length-1)%tabs.length, Home:0, End:tabs.length-1}[event.key];
+      const count = buttons.length;
+      const next = {ArrowRight:(i+1)%count,ArrowLeft:(i+count-1)%count,Home:0,End:count-1}[event.key];
       if (next === undefined) return;
       event.preventDefault();
-      tabs[next].focus();
-      tabs[next].click();
+      buttons[next].focus();
+      buttons[next].click();
     };
   });
+}
+// В прайсе пакеты размещены после отдельных работ. Расчёт общий с формой.
+let priceTabs = [];
+const pricePanel = $('#price-panel');
+const priceGrid = $('.price-grid');
+const priceList = $('.price-list');
+const example = $('#example');
+const examplePhoto = $('.example-frame img');
+const inlineExample = matchMedia('(max-width:990px)');
+let priceCategory = 0;
+let selectedJob = 0;
+const firstJob = category => Math.max(0,catalog[category].findIndex(item => !item.items));
+function fillExample() {
+  const item = catalog[priceCategory][selectedJob];
+  const cost = quote(item,priceCar);
+  examplePhoto.parentElement.hidden = examplePhoto.hidden = !item.photo;
+  if (item.photo && examplePhoto.getAttribute('src') !== item.photo) examplePhoto.src = item.photo;
+  examplePhoto.alt = item.alt || '';
+  examplePhoto.style.objectPosition = item.position || '';
+  $('.breakdown').hidden = item.materials == null;
+  $('#example-title').textContent = item.title || item.name;
+  $('.scenario').textContent = item.example || '';
+  $('#labor-price').textContent = rubles(cost.labor);
+  $('#material-price').textContent = rubles(cost.materials);
+  $('#example-price').textContent = 'от '+rubles(cost.total);
+  $('#example-term').textContent = carNames[priceCar]+' · '+cost.duration;
+  const book = example.querySelector('[data-book]');
+  book.dataset.book = priceCategory+'-'+selectedJob;
+  book.setAttribute('aria-label','Записаться · '+item.name);
+}
+function setJob(index, {collapse=false, scroll=false, animate=true}={}) {
+  selectedJob = index;
+  const inline = inlineExample.matches;
+  const chosen = priceList.querySelector('[data-job="'+index+'"]');
+  const destination = inline ? chosen.parentElement : priceGrid;
+  if (example.parentElement !== destination) destination.append(example);
+  example.hidden = collapse && inline;
+  for (const row of priceList.querySelectorAll('.job')) {
+    const active = row === chosen && !example.hidden;
+    row.classList.toggle('active',active);
+    row.removeAttribute(inline ? 'aria-pressed' : 'aria-expanded');
+    row.setAttribute(inline ? 'aria-expanded' : 'aria-pressed',String(active));
+  }
+  fillExample();
+  if (!example.hidden && animate && !reduced.matches) {
+    example.animate([{opacity:.55},{opacity:1}],{duration:220,easing:'ease-out'});
+  }
+  if (inline && scroll && !example.hidden) {
+    const top = chosen.getBoundingClientRect().top;
+    if (top < nav.offsetHeight || example.getBoundingClientRect().bottom > innerHeight) {
+      chosen.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+}
+function updateRates() {
+  for (const row of priceList.querySelectorAll('.job')) {
+    const item = catalog[priceCategory][row.dataset.job];
+    const {total,duration} = quote(item,priceCar);
+    row.querySelector('.job-time').textContent = duration;
+    row.querySelector('strong').textContent = rubles(total);
+    row.setAttribute('aria-label',[item.name,item.unit,duration].filter(Boolean).join(', ')+', от '+rubles(total)+'. Показать пример');
+  }
+}
+function showPrices(category, index=firstJob(category)) {
+  priceCategory = category;
+  priceTabs.forEach((tab,i)=>{
+    tab.setAttribute('aria-selected',String(i===category));
+    tab.tabIndex = i===category ? 0 : -1;
+  });
+  pricePanel.setAttribute('aria-labelledby',priceTabs[category].id);
+  const items = catalog[category];
+  const order = items.map((item,j)=>j).sort((a,b)=>Number(!!items[a].items)-Number(!!items[b].items));
+  priceList.innerHTML = order.map(j => `
+    <li>
+     <button type="button" class="price-line job" data-job="${j}" aria-controls="example">
+      <span><span class="job-name">${esc(items[j].name)}</span><small>${esc([items[j].items && 'Пакет',items[j].unit].filter(Boolean).join(' · '))}</small></span>
+      <span class="job-time"></span><strong></strong>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+     </button>
+    </li>`).join('');
+  updateRates();
+  setJob(index,{animate:false});
+}
+priceList.addEventListener('click', event => {
+  const row = event.target.closest('.job');
+  if (!row) return;
+  const index = Number(row.dataset.job);
+  setJob(index,{collapse:index===selectedJob && !example.hidden,scroll:true});
+});
+$('#price-class').addEventListener('change', event => {
+  priceCar = Number(event.target.value);
+  if (!catalog.length) return;
+  updatePackageQuotes();
+  updateRates();
+  fillExample();
+});
+inlineExample.addEventListener('change',()=>{ if (catalog.length) setJob(selectedJob,{animate:false}); });
+$('#list-link').addEventListener('click',()=>{ if (catalog.length) showPrices(current); });
+$('.plans').addEventListener('click',event=>{
+  const link = event.target.closest('[data-example]');
+  if (!link) return;
+  showPrices(current,Number(link.dataset.example));
+  if (inlineExample.matches) {
+    event.preventDefault();
+    const row = priceList.querySelector('.active');
+    row.focus({preventScroll:true});
+    row.scrollIntoView({block:'start'});
+  }
+});
+function renderServices(services) {
+  services = services.filter(service => service.plans.length);
+  if (!services.length) throw new Error('Нет услуг');
+  packages = services.map(service => service.plans);
+  catalog = services.map(service => [...service.plans, ...(service.jobs || [])]);
+  const buttons = (prefix, panel) => services.map((service,i) =>
+    `<button role="tab" id="${prefix}-${i}" aria-controls="${panel}">${esc(service.name)}</button>`).join('');
+  $('#services .tabs').innerHTML = buttons('service','offers');
+  $('.price-tabs').innerHTML = buttons('prices','price-panel');
+  $('.offers .frame').innerHTML = services.map((service,i) => service.photo
+    ? `<img src="${esc(service.photo)}" data-index="${i}" loading="lazy" alt="${esc(service.alt)}" hidden>` : '').join('');
+  tabs = $$('#services [role=tab]');
+  priceTabs = $$('.price-tabs button');
+  services.forEach((service,i) => {
+    for (const isPackage of [true,false]) {
+      const group = document.createElement('optgroup');
+      group.label = service.name + (isPackage ? ' · пакеты' : ' · отдельные работы');
+      catalog[i].forEach((item,j) => {
+        if (Boolean(item.items) === isPackage) group.append(new Option(item.name, i+'-'+j));
+      });
+      if (group.children.length) choice.append(group);
+    }
+  });
+  bindTabs(tabs, i => {
+    if (current === i) return;
+    showCategory(i);
+    showPrices(i);
+    if (!reduced.matches) $('#offers').animate([{opacity:.42},{opacity:1}],{duration:240});
+  });
+  bindTabs(priceTabs, index => {
+    if (index !== priceCategory || example.hidden) showPrices(index);
+  });
   showCategory(0);
+  showPrices(0);
 }
 function renderWorks(works) {
   $('#works').hidden = $('.menu a[href="#works"]').hidden = !works.length;
@@ -663,9 +985,17 @@ $('.works').addEventListener('click', event => {
 });
 const ready = fetch('data/content.json', {cache:'no-cache'})
   .then(response => { if (!response.ok) throw new Error(response.status); return response.json(); })
-  .then(content => { renderServices(content.services); renderWorks(content.works); queueScroll(); return true; })
+  .then(content => {
+    renderServices(content.services);
+    renderWorks(content.works);
+    // Блоки выросли после загрузки, поэтому возвращаемся к разделу из адреса.
+    if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
+    queueScroll();
+    return true;
+  })
   .catch(problem => {
     console.error(problem);
+    $('#prices').hidden = true;
     $('.plans').innerHTML = '<p class="load-error">Не удалось загрузить услуги. Обновите страницу.</p>';
     return false;
   });
@@ -673,14 +1003,13 @@ const ready = fetch('data/content.json', {cache:'no-cache'})
 // Калькулятор и локальное подтверждение.
 function estimate() {
   const [category, pack] = choice.value.split('-');
-  const item = catalog[category].plans[pack];
+  const item = catalog[category][pack];
   const car = Number(form.elements.car.value);
-  const priceByClass = item.price * [100,110,125,155][car] / 100;
-  const price = Math.round(priceByClass / 500) * 500;
-  const days = item.days + [0,0,1,2][car];
-  $('#price').textContent = rubles(price);
-  $('#duration').textContent = term(days);
-  $('.summary').textContent = [$('.classes input:checked + span').textContent, item.name, rubles(price), term(days)].join(' · ');
+  const {total,duration} = quote(item,car);
+  $('#estimate-scope').textContent = [tabs[category].textContent,item.unit].filter(Boolean).join(' · ');
+  $('#price').textContent = rubles(total);
+  $('#duration').textContent = duration;
+  $('.summary').textContent = [$('.classes input:checked + span').textContent,item.name,rubles(total),duration].join(' · ');
 }
 form.addEventListener('change', estimate);
 const fields = [$('#client'),$('#contact')];
@@ -703,7 +1032,9 @@ document.addEventListener('click', async event => {
   if (!trigger) return;
   menu(false);
   if (!await ready) { $('#services').scrollIntoView(); return; }
-  choice.value = trigger.dataset.book || (current+'-0');
+  const inPriceList = $('.menu [href="#prices"]').hasAttribute('aria-current');
+  choice.value = trigger.dataset.book || (inPriceList ? priceCategory+'-'+selectedJob : current+'-0');
+  form.elements.car.value = String(priceCar);
   estimate();
   dialog.showModal();
   dialog.scrollTop = 0;

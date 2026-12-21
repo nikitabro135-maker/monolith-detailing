@@ -52,6 +52,7 @@ function forget() { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY)
 async function enter() {
   const file = await readContent(BRANCH);
   content = JSON.parse(file.text);
+  for (const service of content.services) service.jobs ??= [];
   savedText = serialize();
   savedSha = file.sha;
   $('login').hidden = true;
@@ -102,21 +103,21 @@ addEventListener('beforeunload', event => { if (busy || dirty()) event.preventDe
 
 // Поля
 function field(label, object, key, options = {}) {
-  const {rows, number, list, max = 200, ...rest} = options;
-  const input = el(rows ? 'textarea' : 'input', {value: list ? object[key].join('\n') : object[key] ?? '', maxLength: max, ...rest});
+  const {rows, number, decimal, optional, list, limit, max = 200, ...rest} = options;
+  const input = el(rows ? 'textarea' : 'input', {value: list ? object[key].join('\n') : decimal ? String(object[key] ?? '').replace('.', ',') : object[key] ?? '', maxLength: max, ...rest});
   if (rows) input.rows = rows;
-  if (number) input.inputMode = 'numeric';
+  if (number) input.inputMode = decimal ? 'decimal' : 'numeric';
   input.oninput = () => {
     input.removeAttribute('aria-invalid');
     if (number) {
-      const digits = input.value.replace(/\s/g, '');
-      object[key] = /^\d{1,9}$/.test(digits) ? Number(digits) : null;
+      const digits = input.value.replace(/\s/g, '').replace(',', '.');
+      const valid = (decimal ? /^\d{1,4}(\.\d{1,2})?$/ : /^\d{1,9}$/).test(digits);
+      object[key] = valid ? Number(digits) : null;
     } else if (list) object[key] = input.value.split('\n').map(line => line.trim()).filter(Boolean);
     else object[key] = input.value.trim();
     changed();
   };
-  input.dataset.check = number ? 'number' : rest.required ? 'text' : '';
-  input.check = () => number ? object[key] > 0 : list ? object[key].length > 0 : !rest.required || Boolean(object[key]);
+  input.check = () => number ? (optional ? !input.value.trim() || (object[key] != null && object[key] <= limit()) : object[key] > 0) : list ? object[key].length > 0 : !rest.required || Boolean(object[key]);
   return el('label', {}, label, input);
 }
 async function shrink(file) {
@@ -143,7 +144,6 @@ async function shrink(file) {
 }
 function photo(label, object, key, required) {
   const box = el('div', {className: 'photo'});
-  if (required) box.dataset.check = 'photo';
   box.check = () => !required || Boolean(object[key]);
   function draw() {
     const path = object[key];
@@ -156,7 +156,8 @@ function photo(label, object, key, required) {
         const name = `uploads/${uid()}.jpg`;
         uploads.set(name, image);
         object[key] = name;
-        if ('alt' in object) object.alt = object.name;
+        if ('alt' in object) object.alt = object.title || object.name;
+        if ('position' in object) object.position = '';
         box.classList.remove('invalid');
         draw();
         changed();
@@ -173,7 +174,11 @@ function photo(label, object, key, required) {
   draw();
   return box;
 }
-const opened = new WeakSet();
+const opened = new WeakSet(), exampleKeys = new WeakMap();
+function exampleKey(plan) {
+  if (!exampleKeys.has(plan)) exampleKeys.set(plan, {});
+  return exampleKeys.get(plan);
+}
 function item(object, title, ...body) {
   const heading = el('span', {textContent: title});
   const node = el('details', {className: 'item', open: opened.has(object)}, el('summary', {}, heading), el('div', {className: 'body'}, ...body));
@@ -190,8 +195,35 @@ function tools(list, index, name, removable = true) {
       list.splice(index, 1); render(); changed();
     }}));
 }
-const newPlan = () => ({name: '', price: null, days: null, items: []});
+const example = () => ({unit: '', materials: null, title: '', example: '', photo: '', alt: '', position: ''});
+const newPlan = () => ({name: '', price: null, days: null, items: [], ...example()});
+const newJob = () => ({name: '', rates: [null, null, null, null], hours: [null, null, null, null], ...example()});
+const CARS = ['Купе', 'Седан', 'SUV', 'Эксклюзив'];
+// Поля, которые видны в разделе сайта «Цены и примеры».
+function exampleFields(object, base) {
+  return [
+    field('Объём работы', object, 'unit', {max: 80, placeholder: 'Передний бампер целиком'}),
+    field('Материалы для купе, ₽, необязательно и не больше цены', object, 'materials', {number: true, optional: true, limit: () => base() || 0}),
+    field('Заголовок примера', object, 'title', {max: 80}),
+    field('Описание примера', object, 'example', {rows: 4, max: 600}),
+    photo('Фото примера', object, 'photo', false)];
+}
+function jobItem(jobs, k) {
+  const job = jobs[k];
+  return item(job, job.name || 'Новая позиция',
+    field('Название', job, 'name', {required: true, max: 60}),
+    el('div', {className: 'rates'}, ...CARS.flatMap((car, c) => [
+      field(`${car}, цена от, ₽`, job.rates, c, {number: true}),
+      field(`${car}, часов`, job.hours, c, {number: true, decimal: true})])),
+    el('p', {className: 'hint', textContent: 'Полчаса пишите как 0,5. От 24 часов сайт показывает дни: 48 часов это 2 дня.'}),
+    ...exampleFields(job, () => job.rates[0]),
+    tools(jobs, k, 'позицию'));
+}
 
+function focusLast(service, selector) {
+  const box = $('services').querySelectorAll(':scope > details')[content.services.indexOf(service)];
+  [...box.querySelectorAll(selector)].at(-1).querySelector('input').focus();
+}
 function render() {
   const {services, works} = content;
   $('services').replaceChildren(
@@ -204,14 +236,23 @@ function render() {
           field('Цена от, ₽', plan, 'price', {number: true}),
           field('Срок, дней', plan, 'days', {number: true})),
         field('Что входит, каждый пункт с новой строки', plan, 'items', {list: true, rows: 4, max: 1500}),
+        item(exampleKey(plan), 'Пример в прайсе', ...exampleFields(plan, () => plan.price)),
         tools(service.plans, j, 'пакет', service.plans.length > 1))),
+      el('div', {className: 'plan'},
+        el('h3', {textContent: 'Отдельные работы'}),
+        ...service.jobs.map((job, k) => jobItem(service.jobs, k)),
+        el('button', {type: 'button', textContent: 'Добавить позицию', onclick: () => {
+          const job = newJob();
+          service.jobs.push(job); opened.add(job); render(); changed();
+          focusLast(service, '.item .item');
+        }})),
       el('div', {className: 'plan'},
         el('button', {type: 'button', textContent: 'Добавить пакет', onclick: () => { service.plans.push(newPlan()); render(); changed(); }}),
         tools(services, i, 'услугу', services.length > 1)))),
     el('button', {type: 'button', textContent: 'Добавить услугу', onclick: () => {
-      const service = {id: uid(), name: '', photo: '', alt: '', plans: [newPlan()]};
+      const service = {id: uid(), name: '', photo: '', alt: '', plans: [newPlan()], jobs: []};
       services.push(service); opened.add(service); render(); changed();
-      $('services').querySelector('details:last-of-type input').focus();
+      $('services').querySelector(':scope > details:last-of-type input').focus();
     }}));
   $('works').replaceChildren(
     el('button', {type: 'button', textContent: 'Добавить работу', onclick: () => {
@@ -248,7 +289,7 @@ function validate() {
   }
   if (!first) return true;
   show(first.closest('section').id);
-  first.closest('details').open = true;
+  for (let box = first.closest('details'); box; box = box.parentElement.closest('details')) box.open = true;
   (first.matches('.photo') ? first.querySelector('input') : first).focus();
   first.scrollIntoView({block: 'center'});
   status('Заполните отмеченные поля', true);
