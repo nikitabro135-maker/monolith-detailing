@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Управление сайтом — Monolith Detailing</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main id="login" class="login" hidden>
+ <h1>Управление сайтом</h1>
+ <p>Для входа нужен ключ GitHub с доступом к репозиторию этого сайта.</p>
+ <form id="login-form">
+  <label for="token">Ключ доступа</label>
+  <input id="token" type="password" autocomplete="current-password" placeholder="github_pat_…" spellcheck="false" required>
+  <label class="check"><input id="remember" type="checkbox"> Запомнить на этом устройстве</label>
+  <p id="login-error" class="error" role="alert"></p>
+  <button class="primary">Войти</button>
+ </form>
+ <details>
+  <summary>Как получить ключ</summary>
+  <ol>
+   <li>Откройте <a id="token-link" target="_blank" rel="noopener noreferrer">страницу создания ключа</a> в аккаунте владельца сайта.</li>
+   <li>В разделе Repository access выберите Only select repositories и отметьте <b id="repo-name"></b>.</li>
+   <li>В разделе Permissions для Contents должно стоять Read and write.</li>
+   <li>Нажмите Generate token, скопируйте ключ и вставьте его сюда.</li>
+  </ol>
+  <p>Ключ даёт право менять сайт. Никому его не отправляйте и не запоминайте на чужом устройстве.</p>
+ </details>
+</main>
+<div id="app" hidden>
+ <header>
+  <h1>Управление сайтом</h1>
+  <a href="../" target="_blank" rel="noopener">Открыть сайт</a>
+  <button type="button" id="logout">Выйти</button>
+ </header>
+ <nav aria-label="Разделы">
+  <button type="button" data-view="services" aria-pressed="true">Услуги и цены</button>
+  <button type="button" data-view="works" aria-pressed="false">Примеры работ</button>
+ </nav>
+ <main>
+  <section id="services" aria-label="Услуги и цены"></section>
+  <section id="works" aria-label="Примеры работ" hidden></section>
+ </main>
+ <footer>
+  <p id="status" role="status"></p>
+  <button type="button" id="publish" class="primary" disabled>Опубликовать</button>
+ </footer>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>
